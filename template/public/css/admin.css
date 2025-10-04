@@ -1,0 +1,48 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding-top: 90px; 
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.navbar{
+display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f5f2f2;
+  padding: 15px 40px;
+  top: 0;
+  left: 0; 
+  position: fixed;
+  width: 100%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.26);
+  box-sizing: border-box;
+  z-index: 1000; 
+}
+
+.mensaje {
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+.mensaje p {
+  margin: 5px 0;
+}
+.mensaje small {
+  display: block;
+  margin-top: 8px;
+  color: #555;
+}
+
