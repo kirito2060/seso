@@ -89,3 +89,16 @@ html, body {
   object-fit: cover; 
 }
 
+.nav-icon {
+  height: 33px; 
+  width: auto; 
+  vertical-align: middle; 
+  margin-top: -2px; 
+}
+
+.navbar .lol a {
+  display: flex;
+  align-items: center; 
+  justify-content: center; 
+  padding: 10px 15px; 
+}

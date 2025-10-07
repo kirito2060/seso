@@ -97,7 +97,7 @@ app.put("/editar-producto/:id", upload.single("imagen"), (req, res) => {
 
 // Guardar mensaje de contacto
 app.post("/enviar-mensaje", (req, res) => {
-  console.log("📨 Datos recibidos:", req.body); // <--- Agrega esto
+  console.log("📨 Datos recibidos:", req.body); 
 
   const { nombre, email, telefono, mensaje } = req.body;
   const sql = "INSERT INTO mensajes (nombre, email, telefono, mensaje) VALUES (?, ?, ?, ?)";

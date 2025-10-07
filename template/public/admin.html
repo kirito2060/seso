@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css"> 
   <link rel="stylesheet" href="css/admin.css">
+
   <style>
-    /* --- Estilos del modal --- */
     .modal {
       display: none; 
       position: fixed;
@@ -20,34 +20,163 @@
       background: rgba(0,0,0,0.6);
       justify-content: center;
       align-items: center;
+      padding: 20px; /* Add padding for smaller screens */
+      box-sizing: border-box;
     }
+    
     .modal-content {
       background: #fff;
-      padding: 20px;
+      padding: 30px; /* Increased padding */
       border-radius: 10px;
       width: 90%;
-      max-width: 400px;
-      text-align: center;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      max-width: 450px; /* Slightly wider modal */
+      text-align: left; /* Align content to the left */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4); /* Stronger shadow */
     }
-    .modal-content input,
+    
+    .modal-content h3 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+      border-bottom: 2px solid #ff0000; 
+      padding-bottom: 10px;
+    }
+
+    .modal-content input[type="text"],
     .modal-content textarea {
       width: 100%;
-      margin-bottom: 10px;
-      padding: 8px;
-      border-radius: 5px;
-      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      padding: 14px 16px; 
+      border: 1px solid #dfe1e5;
+      border-radius: 8px; 
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      box-sizing: border-box; 
+      resize: none; 
     }
+
+    .modal-content .file-upload-group {
+        margin-bottom: 15px;
+    }
+    .modal-content input[type="file"] {
+      display: none; 
+    }
+    
+    .modal-file-label {
+        box-sizing: border-box; 
+        display: block;
+        width: 100%;
+        padding: 14px; 
+        border: 2px dashed #bdc3c7;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: #f8f9fa;
+        text-align: center;
+        transition: background-color 0.2s, border-color 0.2s;
+    }
+    .modal-file-label:hover {
+        background-color: #e9ecef;
+        border-color: #2980b9;
+    }
+    .modal-file-label span {
+        font-weight: 500;
+        color: #555;
+    }
+
+    .modal-content .button-group {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
     .modal-content button {
-      margin: 5px;
-      padding: 8px 15px;
+      flex-grow: 1;
+      padding: 12px 15px; 
       border: none;
-      border-radius: 5px;
+      border-radius: 8px; 
       cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease-in-out, transform 0.2s ease;
     }
-    .btn-guardar { background: #28a745; color: #fff; }
-    .btn-cancelar { background: #dc3545; color: #fff; }
+
+    .btn-guardar { 
+        background: #28a745; 
+        color: #fff; 
+    }
+    .btn-guardar:hover {
+        background-color: #218838;
+        transform: translateY(-2px); 
+    }
+
+    .btn-cancelar { 
+        background: #dc3545; 
+        color: #fff; 
+    }
+    .btn-cancelar:hover {
+        background-color: #c82333;
+        transform: translateY(-2px); 
+    }
+
+    /* Panel Lateral */
+    h1 {
+        text-align: center;
+    }
+
+    .admin-container {
+        display: flex;
+        width: 95%;
+        max-width: 1400px;
+        margin: 20px auto;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        min-height: 75vh;
+    }
+
+    .sidebar {
+        width: 240px;
+        background-color: rgba(188, 190, 192, 1);
+        padding: 20px 0;
+        flex-shrink: 0; 
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 15px 25px;
+        color: #ecf0f1;
+        text-decoration: none;
+        font-weight: 500;
+        border-left: 5px solid transparent;
+        transition: background-color 0.3s, border-left 0.3s;
+    }
+
+    .sidebar a:hover {
+        background-color: rgba(118, 119, 119, 0.348);
+    }
+
+    .sidebar a.active {
+        background-color: rgb(141, 142, 144);
+        border-left: 5px solid rgb(255, 0, 0);
+        font-weight: 700;
+    }
+
+    .main-content {
+        flex-grow: 1;
+        background-color: #ffffff;
+        padding: 30px;
+    }
+
+    .content-panel {
+        display: none; 
+    }
+
+    .content-panel.active {
+        display: block; 
+    }
   </style>
+  
 </head>
 <body>  
   <nav class="navbar">
@@ -61,77 +190,131 @@
       <a href="servicios.html">Servicios</a>
       <a href="contacto.html">Contáctanos</a>
       <a href="faq.html">FAQ</a>
-      <a href="login.html" class="active">Log in</a>
+      <a href="login.html" class="active">
+        <img src="images/minilogo.png" alt="Login" class="nav-icon">
+      </a>
     </div>
   </nav>
 
   <h1>Panel de Administración</h1>
 
-  <!-- Agregar Productos -->
-  <section>
+  <div class="admin-container">
+    <div class="sidebar">
+      <a href="#" class="sidebar-link active" data-target="panel-agregar">Agregar Productos</a>
+      <a href="#" class="sidebar-link" data-target="panel-lista">Lista de Productos</a>
+      <a href="#" class="sidebar-link" data-target="panel-mensajes">Ver Mensajes</a>
+    </div>
+    
+    <div class="main-content">
+      <div id="panel-agregar" class="content-panel active">
     <h2>Agregar Productos</h2>
-    <form action="/agregar-producto" method="POST" enctype="multipart/form-data">
-      <input type="file" name="imagen" required><br><br>
-      <input type="text" name="titulo" placeholder="Título" required><br><br>
-      <textarea name="descripcion" placeholder="Descripción" required></textarea><br><br>
-      <button type="submit">Agregar</button>
+    <form class="modern-form" action="/agregar-producto" method="POST" enctype="multipart/form-data">
+        
+        <div class="form-group">
+            <label for="file-upload" class="file-label">
+                <span>🖼️ Selecciona una imagen </span>
+            </label>
+            <input id="file-upload" type="file" name="imagen" required>
+        </div>
+
+        <div class="form-group">
+            <input class="form-input" type="text" name="titulo" placeholder="Título del producto" required>
+        </div>
+
+        <div class="form-group">
+            <textarea class="form-textarea" name="descripcion" placeholder="Descripción del producto" required></textarea>
+        </div>
+
+        <button class="form-button" type="submit">Agregar Producto</button>
     </form>
-  </section>
+</div>
+      
+      <div id="panel-lista" class="content-panel">
+        <h2>Lista de Productos</h2>
+        <div id="productos"></div> </div>
+      
+      <div id="panel-mensajes" class="content-panel">
+        <h2>Ver Mensajes</h2>
+        <div id="mensajes"></div> </div>
+    </div>
+  </div>
 
-  <!-- Lista de Productos -->
-  <section>
-    <h2>Lista de Productos</h2>
-    <div id="productos"></div>
-  </section>
-
-  <!-- Ver Mensajes -->
-  <section>
-    <h2>Ver Mensajes</h2>
-    <div id="mensajes"></div>
-  </section>
-
-  <!-- 🟩 Modal para editar producto -->
   <div id="modalEditar" class="modal">
     <div class="modal-content">
       <h3>Editar Producto</h3>
       <input type="text" id="editarTitulo" placeholder="Nuevo título">
       <textarea id="editarDescripcion" placeholder="Nueva descripción"></textarea>
-      <input type="file" id="editarImagen" accept="image/*">
-      <div>
+      
+      <div class="file-upload-group">
+        <label for="editarImagen" class="modal-file-label">
+            <span>🖼️ Seleccionar nueva imagen (opcional)</span>
+        </label>
+        <input type="file" id="editarImagen" accept="image/*">
+      </div>
+      
+      <div class="button-group">
         <button class="btn-guardar" onclick="guardarCambios()">Guardar</button>
         <button class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
       </div>
     </div>
   </div>
 
+  
   <script>
+    // Tab Lateral
+    document.addEventListener('DOMContentLoaded', () => {
+        const links = document.querySelectorAll('.sidebar-link');
+        const panels = document.querySelectorAll('.content-panel');
+
+        links.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                links.forEach(l => l.classList.remove('active'));
+                panels.forEach(p => p.classList.remove('active'));
+
+                link.classList.add('active');
+                const targetPanel = document.getElementById(link.dataset.target);
+                if (targetPanel) {
+                    targetPanel.classList.add('active');
+                }
+            });
+        });
+
+        cargarProductos();
+        cargarMensajes();
+    });
+// Funcion de Agregar/Eliminar
+
     let productoActual = null;
 
-    // ---- Mostrar productos con botones editar/eliminar ----
-    async function cargarProductos() {
-      let res = await fetch("/productos");
-      let productos = await res.json();
-      const cont = document.getElementById("productos");
-      cont.innerHTML = productos.map(p => `
-        <div class="producto">
-          <img src="${p.imagen}" width="100"><br>
-          <b>${p.titulo}</b><br>
-          ${p.descripcion}<br>
-          <button onclick="eliminarProducto(${p.id})">Eliminar</button>
-          <button onclick="abrirModal(${p.id}, '${p.titulo}', '${p.descripcion}')">Editar</button>
-        </div>
-      `).join("");
-    }
+   async function cargarProductos() {
+  let res = await fetch("/productos");
+  let productos = await res.json();
+  const cont = document.getElementById("productos");
+  cont.innerHTML = productos.map(p => `
+    <div class="producto">
+      <img src="${p.imagen}" alt="Imagen de ${p.titulo}">
+      
+      <div class="producto-info">
+        <b>${p.titulo}</b>
+      </div>
+      
+      <div class="producto-actions">
+        <button class="btn-eliminar" onclick="eliminarProducto(${p.id})">Eliminar</button>
+        <button class="btn-editar" onclick="abrirModal(${p.id}, '${p.titulo}', '${p.descripcion}')">Editar</button>
+      </div>
+    </div>
+  `).join("");
+}
 
-    // ---- Eliminar producto ----
     async function eliminarProducto(id) {
       if (confirm("¿Seguro que deseas eliminar este producto?")) {
         await fetch("/eliminar-producto/" + id, { method: "DELETE" });
         cargarProductos();
       }
     }
-
-    // ---- Abrir modal para editar ----
+// Edicion de Productos
     function abrirModal(id, titulo, descripcion) {
       productoActual = id;
       document.getElementById("editarTitulo").value = titulo;
@@ -140,13 +323,11 @@
       document.getElementById("modalEditar").style.display = "flex";
     }
 
-    // ---- Cerrar modal ----
     function cerrarModal() {
       document.getElementById("modalEditar").style.display = "none";
       productoActual = null;
     }
 
-    // ---- Guardar cambios ----
     async function guardarCambios() {
       const titulo = document.getElementById("editarTitulo").value.trim();
       const descripcion = document.getElementById("editarDescripcion").value.trim();
@@ -173,7 +354,7 @@
       cargarProductos();
     }
 
-    // ---- Cargar mensajes ----
+    // Mensajes
     async function cargarMensajes() {
       let res = await fetch("/mensajes");
       let mensajes = await res.json();
@@ -188,9 +369,6 @@
       </div>
       `).join("");
     }
-
-    cargarProductos();
-    cargarMensajes();
   </script>
 </body>
 </html>

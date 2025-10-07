@@ -15,8 +15,17 @@ h1 {
   margin-bottom: 30px;
 }
 
+h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #ff0000; 
+  margin: 8px auto 0;
+}
+
 .navbar{
-display: flex;
+  display: flex;
   justify-content: space-between;
   align-items: center;
   background-color: #f5f2f2;
@@ -30,19 +39,161 @@ display: flex;
   z-index: 1000; 
 }
 
+/*Vista de mensajes*/
 .mensaje {
   margin-bottom: 20px;
   padding: 12px;
   border: 1px solid #ddd;
   border-radius: 8px;
   background: #f9f9f9;
+  max-width: 100%; 
+  word-wrap: break-word; 
+  overflow-wrap: break-word; 
+  word-break: break-all; 
 }
+
 .mensaje p {
   margin: 5px 0;
 }
+
 .mensaje small {
   display: block;
   margin-top: 8px;
   color: #555;
 }
 
+.modern-form input[type="file"] {
+    display: none; 
+}
+
+.file-label {
+  box-sizing: border-box; 
+  display: block;
+  width: 100%;
+  padding: 14px; 
+  border: 2px dashed #bdc3c7;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #f8f9fa;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.form-group {
+  margin-bottom: 1.25rem; 
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #dfe1e5;
+  border-radius: 8px; 
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+  box-sizing: border-box; 
+  transition: all 0.2s ease-in-out;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #2980b9; 
+  box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.2);
+}
+
+.form-textarea {
+  resize: vertical; 
+  min-height: 40px; 
+}
+
+.form-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color:  rgb(141, 142, 144);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, transform 0.2s ease;
+}
+
+.form-button:hover {
+  background-color:  rgb(88, 88, 90);
+  transform: translateY(-2px); 
+}
+
+.modern-form input[type="file"] {
+  display: none; 
+}
+
+.file-label:hover {
+  background-color: #e9ecef;
+  border-color: #2980b9;
+}
+
+.file-label span {
+    font-weight: 500;
+    color: #555;
+}
+
+/* Lista de productos */
+#productos .producto {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#productos .producto img {
+  border-radius: 5px;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+#productos .producto-info {
+  flex-grow: 1;
+}
+
+#productos .producto-info b {
+  font-size: 1.2em;
+  color: #333;
+  display: block;
+  margin-bottom: 5px;
+}
+
+#productos .producto-info span {
+  color: #555;
+  display: block;
+  margin-bottom: 10px;
+}
+
+#productos .producto-actions button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.2s;
+  color: white;
+}
+
+#productos .producto-actions button:hover {
+  opacity: 0.85;
+}
+
+#productos .btn-eliminar {
+  background-color: #dc3545; 
+  margin-right: 5px;
+}
+
+#productos .btn-editar {
+  background-color: #6c757d; 
+}
